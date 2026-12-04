@@ -1,0 +1,12 @@
+# Credenciales reales
+.env
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Archivos locales del editor
+.vscode/
+.idea/
