@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Mis libros | Biblioteca Personal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">TU RINCÓN DE LECTURA</span>
+    <h1>Una biblioteca<br><em>a tu manera.</em></h1>
+    <p>Organiza tus historias favoritas, sigue tus lecturas y encuentra ese libro que quieres volver a abrir.</p>
+    <a class="button button-gold" href="{{ url_for('agregar') }}">+ Añadir un libro <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="book book-one"></span><span class="book book-two"></span><span class="book book-three"></span>
+    <span class="book book-four"></span><span class="book book-five"></span><span class="book-shadow"></span>
+  </div>
+</section>
+
+<section class="overview" aria-label="Resumen de la biblioteca">
+  <div class="stat-card"><span class="stat-label">TOTAL DE LIBROS</span><strong>{{ total }}</strong><span class="stat-note">En tu colección</span></div>
+  <div class="stat-card"><span class="stat-label">LIBROS LEÍDOS</span><strong>{{ leidos }}</strong><span class="stat-note">Historias terminadas</span></div>
+  <div class="stat-card"><span class="stat-label">POR LEER</span><strong>{{ pendientes }}</strong><span class="stat-note">Próximas aventuras</span></div>
+</section>
+
+<section class="collection" aria-labelledby="titulo-coleccion">
+  <div class="section-heading">
+    <div><span class="eyebrow eyebrow-dark">TU ESTANTERÍA</span><h2 id="titulo-coleccion">Mis libros</h2></div>
+    <span class="collection-count">{{ libros|length }} resultado{{ '' if libros|length == 1 else 's' }}</span>
+  </div>
+
+  <form class="search-panel" method="get" action="{{ url_for('inicio') }}" role="search">
+    <label class="search-input-label" for="q">Buscar en la biblioteca</label>
+    <div class="search-row">
+      <input id="q" type="search" name="q" value="{{ consulta }}" placeholder="Escribe un título, autor o género…" aria-label="Texto de búsqueda">
+      <select name="campo" aria-label="Buscar por">
+        {% for clave, etiqueta in campos_busqueda.items() %}
+        <option value="{{ clave }}" {% if campo == clave %}selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+      <button class="button button-dark" type="submit">Buscar</button>
+      {% if consulta %}<a class="clear-link" href="{{ url_for('inicio') }}">Limpiar</a>{% endif %}
+    </div>
+  </form>
+
+  {% if libros %}
+  <div class="book-table-wrap">
+    <table class="book-table">
+      <thead><tr><th>ID</th><th>LIBRO</th><th>GÉNERO</th><th>ESTADO</th><th class="actions-column">ACCIONES</th></tr></thead>
+      <tbody>
+      {% for libro in libros %}
+      <tr>
+        <td class="id-cell">#{{ libro.id }}</td>
+        <td><div class="book-info"><span class="book-icon" aria-hidden="true">▤</span><div><strong>{{ libro.titulo }}</strong><span class="book-author">{{ libro.autor }}</span></div></div></td>
+        <td><span class="genre">{{ libro.genero }}</span></td>
+        <td><span class="status {% if libro.estado == 'leído' %}status-read{% else %}status-pending{% endif %}">{% if libro.estado == 'leído' %}●{% else %}○{% endif %} {{ libro.estado|capitalize }}</span></td>
+        <td>
+          <div class="actions">
+            <a class="action-edit" href="{{ url_for('editar', id_libro=libro.id) }}">Editar</a>
+            <a class="action-delete" href="{{ url_for('eliminar', id_libro=libro.id) }}">Eliminar</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span aria-hidden="true" class="empty-icon">▤</span>
+    {% if consulta %}
+      <h3>No encontramos libros</h3>
+      <p>No hay resultados para «{{ consulta }}». Prueba otra palabra o un filtro diferente.</p>
+      <a class="button button-dark" href="{{ url_for('inicio') }}">Ver todos los libros</a>
+    {% else %}
+      <h3>Tu colección comienza aquí</h3>
+      <p>Añade tu primer libro para empezar a organizar tu biblioteca personal.</p>
+      <a class="button button-dark" href="{{ url_for('agregar') }}">Agregar primer libro</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

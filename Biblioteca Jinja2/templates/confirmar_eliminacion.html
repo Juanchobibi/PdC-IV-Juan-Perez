@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Confirmar eliminación | Biblioteca Personal{% endblock %}
+{% block content %}
+<section class="delete-page" aria-labelledby="titulo-eliminar">
+  <a class="back-link" href="{{ url_for('inicio') }}">← Volver a mis libros</a>
+  <div class="delete-card">
+    <span class="eyebrow eyebrow-dark">CONFIRMACIÓN</span>
+    <h1 id="titulo-eliminar">¿Eliminar este libro?</h1>
+    <p>Esta acción eliminará el libro de tu biblioteca. Revisa la información antes de confirmar.</p>
+
+    <div class="delete-book-details">
+      <div><span>ID</span><strong>#{{ libro.id }}</strong></div>
+      <div><span>Título</span><strong>{{ libro.titulo }}</strong></div>
+      <div><span>Autor</span><strong>{{ libro.autor }}</strong></div>
+      <div><span>Género</span><strong>{{ libro.genero }}</strong></div>
+      <div><span>Estado</span><strong>{{ libro.estado|capitalize }}</strong></div>
+    </div>
+
+    <div class="delete-actions">
+      <a href="{{ url_for('inicio') }}" class="button button-outline">Cancelar</a>
+      <form method="post" action="{{ url_for('eliminar', id_libro=libro.id) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-danger" type="submit">Sí, eliminar libro</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} | Biblioteca Personal{% endblock %}
+{% block content %}
+<section class="error-page">
+  <div class="error-sign" aria-hidden="true">!</div>
+  <span class="eyebrow eyebrow-dark">ALGO NECESITA ATENCIÓN</span>
+  <h1>{{ titulo }}</h1>
+  <p>{{ mensaje }}</p>
+  <a class="button button-dark" href="{{ url_for('inicio') }}">Volver a la biblioteca</a>
+</section>
+{% endblock %}
