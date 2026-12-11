@@ -1,0 +1,1 @@
+# No requiere dependencias externas: solo bibliotecas estándar de Python 3.
