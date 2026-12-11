@@ -1,6 +1,6 @@
 # Biblioteca Personal Web — Flask, Jinja2, Celery y KeyDB
 
-Proyecto de la asignatura **Programación de Computadoras IV**. Evolución de la biblioteca de consola y de la versión Flask + Jinja2: se conserva la gestión de libros mediante KeyDB, pero ahora **agregar y eliminar un libro encola un correo de confirmación para que lo envíe un trabajador Celery** sin bloquear la respuesta web.
+Proyecto de la asignatura **Programación de Computadoras IV**. Evolución de la biblioteca de consola y de la versión Flask + Jinja2: se conserva la gestión de libros mediante KeyDB, pero ahora **agregar y eliminar un libro encola un correo de confirmación para que lo envíe un trabajador Celery** 
 
 ## 1. ¿Qué incluye?
 
@@ -201,23 +201,7 @@ docker compose logs --tail=80 worker
 
 La verificación con Mailpit demuestra entrega al SMTP local de pruebas, **no entrega a una bandeja de correo real**.
 
-## 8. Cambiar los textos de los correos y el pie de página
-
-Los correos se redactan en `src/tareas.py`, dentro de `enviar_confirmacion()`. El asunto y el cuerpo son distintos según se agregue o elimine un libro, y utilizan el título y el autor reales. Los mensajes son breves y terminan con la firma `Biblioteca Personal`; no incluyen frases técnicas sobre Flask o Celery.
-
-Para cambiar su redacción, modifica únicamente las variables `asunto` y `cuerpo` de los casos `agregado` y `eliminado`. Mantén los parámetros de la tarea y el bloque `with correo_app.app_context():` que envuelve tanto `Message(...)` como `mail.send(mensaje)`. **Flask-Mail necesita ese contexto también durante la creación del mensaje**; de otro modo el worker falla con `Working outside of application context`.
-
-El pie de página está en `src/templates/base.html` y muestra solamente **Biblioteca Personal · Proyecto Flask**. Su estilo se controla en `src/static/styles.css`.
-
-Tras modificar los correos o el pie de página, guarda los archivos y reconstruye los contenedores involucrados:
-
-```powershell
-docker compose up -d --build web worker
-```
-
-La nueva redacción solo se aplicará a correos generados después del cambio; Mailpit conserva los mensajes antiguos.
-
-## 9. Enviar correos reales (opcional)
+## 8. Enviar correos reales (opcional)
 
 Para utilizar un proveedor SMTP real, sustituye en `.env` los valores de Mailpit por los que proporciona ese proveedor:
 
@@ -240,7 +224,7 @@ docker compose up -d --force-recreate worker
 
 **Errores SMTP:** el worker reintenta automáticamente algunos fallos temporales de conexión y registra los errores en `docker compose logs worker`. Si un proveedor rechaza permanentemente las credenciales, revisa su política y los logs; la biblioteca seguirá permitiendo operaciones CRUD.
 
-## 10. Gunicorn y Nginx (compatibilidad solicitada)
+## 9. Gunicorn y Nginx (compatibilidad solicitada)
 
 En el servicio `web`, Flask ya se ejecuta con Gunicorn dentro del contenedor Linux:
 
@@ -258,7 +242,7 @@ Luego visita **http://127.0.0.1:8080**. El archivo `deploy/nginx.conf` envía la
 
 Esta configuración ilustra la **compatibilidad de funcionamiento**, pero no es un despliegue público endurecido: antes de publicar en Internet tendrías que configurar HTTPS, autenticación, reglas de red, controles de acceso y un SMTP apropiado.
 
-## 11. Errores frecuentes
+## 10. Errores frecuentes
 
 | Problema | Qué revisar |
 |---|---|
@@ -282,7 +266,7 @@ docker compose down
 
 **Nunca uses `docker compose down -v`** si deseas conservar la biblioteca; `-v` elimina volúmenes definidos por Compose.
 
-## 12. Dependencias
+## 11. Dependencias
 
 Las dependencias se instalan automáticamente en la imagen del `Dockerfile` con `requirements.txt`:
 
@@ -295,7 +279,7 @@ Las dependencias se instalan automáticamente en la imagen del `Dockerfile` con 
 
 El servicio Nginx usa su propia imagen Docker; Mailpit también.
 
-## 13. Seguridad y limitaciones académicas
+## 12. Seguridad y limitaciones académicas
 
 - La práctica no tiene autenticación de usuarios: `NOTIFICATION_EMAIL` es un único destinatario configurado en el servidor. Para múltiples usuarios reales sería necesario crear cuentas y gestionar preferencias de notificación.
 - Las conexiones locales de prueba se restringen a `127.0.0.1`; KeyDB sin contraseña **no debe exponerse a Internet**.
