@@ -1,4 +1,4 @@
-# Biblioteca Personal — API REST + Flask + KeyDB
+# Biblioteca Personal — API REST + Flask + KeyDB.
 
 **Programación de Computadoras IV — Proyecto de API RESTful.**
 
