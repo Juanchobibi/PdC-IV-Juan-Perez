@@ -29,7 +29,7 @@ Si tienes contenedores de ejercicios anteriores usando los puertos **5000, 6379,
 ## 2. Organización de los archivos
 
 ```text
-Biblioteca_API_REST_Flask_KeyDB_Para_GitHub/
+Biblioteca API REST FLASK
 ├── api/
 │   ├── __init__.py
 │   ├── app.py                  # Endpoints REST y respuestas JSON
