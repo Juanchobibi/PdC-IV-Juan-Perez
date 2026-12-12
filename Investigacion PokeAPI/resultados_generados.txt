@@ -1,0 +1,30 @@
+INVESTIGACIÓN POKEAPI — RESULTADOS
+Criterio: especies en su variedad predeterminada, salvo mínimo literal de toda la API.
+
+1a) Pokémon de tipo fuego de Kanto: 12
+    Charmander, Charmeleon, Charizard, Vulpix, Ninetales, Growlithe, Arcanine, Ponyta, Rapidash, Magmar, Flareon, Moltres
+
+1b) Pokémon de agua con altura >10 decímetros (>1 m): 73
+    Blastoise, Golduck, Poliwrath, Tentacruel, Slowpoke, Slowbro, Seel, Dewgong, Cloyster, Kingler, Seadra, Seaking, Starmie, Gyarados, Lapras, Kabutops, Croconaw, Feraligatr, Lanturn, Politoed, Quagsire, Slowking, Mantine, Kingdra, Suicune, Swampert, Lombre, Ludicolo, Pelipper, Sharpedo, Wailmer, Wailord, Crawdaunt, Milotic, Sealeo, Walrein, Huntail, Gorebyss, Kyogre, Empoleon, Floatzel, Lumineon, Palkia, Samurott, Seismitoad, Carracosta, Swanna, Frillish male, Jellicent male, Alomomola, Keldeo ordinary, Greninja, Barbaracle, Clawitzer, Volcanion, Primarina, Araquanid, Golisopod, Tapu fini, Inteleon, Barraskewda, Dracovish, Arctovish, Basculegion male, Quaxwell, Quaquaval, Wiglett, Wugtrio, Finizen, Palafin zero, Veluza, Dondozo, Walking wake
+
+2a) Cadena evolutiva de Bulbasaur:
+    Bulbasaur → Ivysaur → Venusaur
+
+2b) Pokémon eléctricos sin preevolución ni evolución posterior: 25
+    Zapdos, Raikou, Plusle, Minun, Pachirisu, Rotom, Emolga, Stunfisk, Thundurus incarnate, Zekrom, Dedenne, Togedemaru, Tapu koko, Xurkitree, Zeraora, Pincurchin, Morpeko full belly, Dracozolt, Arctozolt, Regieleki, Sandy shocks, Iron hands, Iron thorns, Miraidon, Raging bolt
+
+3a) Mayor ataque base en Johto:
+    Tyranitar (134)
+
+3b) Mayor velocidad base excluyendo legendarios y míticos:
+    Ninjask (160)
+
+4a) Hábitat(s) más frecuente(s) de tipo planta (solo valores conocidos):
+    Forest (17), Grassland (17)
+    Especies planta sin hábitat informado: 86
+
+4b) Peso mínimo literal entre todos los registros: 0 kg
+    Eternatus eternamax
+    Peso mínimo POSITIVO entre variedades predeterminadas: 0.1 kg
+    Gastly, Haunter, Flabebe, Cosmog, Kartana
+    Nota: un peso cero en una forma especial puede ser un valor no representativo.
