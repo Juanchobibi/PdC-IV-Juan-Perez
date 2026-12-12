@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b36">
+  <title>{% block title %}Biblioteca Personal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="{{ url_for('inicio') }}" aria-label="Ir a la biblioteca">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><span class="brand-name">BIBLIOTECA</span><span class="brand-label">PERSONAL</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="{{ url_for('inicio') }}" class="nav-link {% if request.endpoint == 'inicio' %}active{% endif %}">Mis libros</a>
+        <a href="{{ url_for('agregar') }}" class="nav-add">+ Agregar libro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% with avisos = get_flashed_messages(with_categories=true) %}
+      {% if avisos %}
+        <div class="flash-stack" aria-live="polite">
+        {% for categoria, mensaje in avisos %}
+          <div role="alert" class="flash flash-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>Biblioteca Personal <span class="footer-dot">•</span> Proyecto Flask</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Nuevo libro' if modo == 'agregar' else 'Editar libro' }} | Biblioteca Personal{% endblock %}
+{% block content %}
+<div class="form-page">
+  <a class="back-link" href="{{ url_for('inicio') }}">← Volver a mis libros</a>
+  <div class="form-card">
+    <div class="form-intro">
+      <span class="eyebrow eyebrow-dark">{{ 'AMPLÍA TU COLECCIÓN' if modo == 'agregar' else 'ACTUALIZA TU ESTANTERÍA' }}</span>
+      <h1>{{ 'Agregar un libro' if modo == 'agregar' else 'Editar libro #' ~ id_libro }}</h1>
+      <p>{{ 'Registra una nueva historia en tu biblioteca.' if modo == 'agregar' else 'Modifica la información que quieras y guarda los cambios.' }}</p>
+    </div>
+    <form method="post" action="{{ url_for('agregar') if modo == 'agregar' else url_for('editar', id_libro=id_libro) }}" class="book-form">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label for="titulo">Título del libro <span>*</span></label><input id="titulo" name="titulo" value="{{ datos.titulo }}" maxlength="200" required placeholder="Ej. El principito" autofocus></div>
+      <div class="field"><label for="autor">Autor <span>*</span></label><input id="autor" name="autor" value="{{ datos.autor }}" maxlength="150" required placeholder="Ej. Antoine de Saint-Exupéry"></div>
+      <div class="field-grid">
+        <div class="field"><label for="genero">Género <span>*</span></label><input id="genero" name="genero" value="{{ datos.genero }}" maxlength="100" required placeholder="Ej. Fábula"></div>
+        <div class="field"><label for="estado">Estado de lectura <span>*</span></label><select id="estado" name="estado" required>
+          <option value="no leído" {% if datos.estado|default('')|lower in ['no leído', 'no leido'] %}selected{% endif %}>No leído</option>
+          <option value="leído" {% if datos.estado|default('')|lower in ['leído', 'leido'] %}selected{% endif %}>Leído</option>
+        </select></div>
+      </div>
+      <p class="form-hint">Todos los campos son obligatorios. No se permiten duplicados con el mismo título y autor.</p>
+      <div class="form-actions"><a class="button button-outline" href="{{ url_for('inicio') }}">Cancelar</a><button type="submit" class="button button-dark">{{ 'Guardar libro' if modo == 'agregar' else 'Guardar cambios' }} <span aria-hidden="true">↗</span></button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}
