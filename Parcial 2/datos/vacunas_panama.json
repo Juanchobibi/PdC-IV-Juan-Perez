@@ -1,0 +1,196 @@
+{
+  "pais": "Panamá",
+  "pais_codigo": "PA",
+  "indicador": "SH.IMM.MEAS",
+  "descripcion": "Vacunación contra el sarampión en niños de 12 a 23 meses",
+  "unidad": "Porcentaje (%)",
+  "fuente_original": "Banco Mundial, World Development Indicators (datos OMS/UNICEF)",
+  "url_fuente": "https://data.worldbank.org/indicator/SH.IMM.MEAS?locations=PA",
+  "procedencia_datos": "Copia local transcrita de TrackingZoo (serie atribuida al Banco Mundial), cotejada con PiSpace para 2000-2024; no descarga directa de la API oficial",
+  "url_espejo": "https://trackingzoo.com/es/countries/panama/measles-immunization",
+  "url_cotejo": "https://data.pispace.eu/es/countries/panama/measles-immunisation",
+  "version_espejo": "2026-11-11",
+  "fecha_revision": "2026-12-12",
+  "registros": [
+    {
+      "anio": 1980,
+      "porcentaje": 71
+    },
+    {
+      "anio": 1981,
+      "porcentaje": 76
+    },
+    {
+      "anio": 1982,
+      "porcentaje": 64
+    },
+    {
+      "anio": 1983,
+      "porcentaje": 85
+    },
+    {
+      "anio": 1984,
+      "porcentaje": 72
+    },
+    {
+      "anio": 1985,
+      "porcentaje": 84
+    },
+    {
+      "anio": 1986,
+      "porcentaje": 74
+    },
+    {
+      "anio": 1987,
+      "porcentaje": 78
+    },
+    {
+      "anio": 1988,
+      "porcentaje": 73
+    },
+    {
+      "anio": 1989,
+      "porcentaje": 73
+    },
+    {
+      "anio": 1990,
+      "porcentaje": 73
+    },
+    {
+      "anio": 1991,
+      "porcentaje": 80
+    },
+    {
+      "anio": 1992,
+      "porcentaje": 76
+    },
+    {
+      "anio": 1993,
+      "porcentaje": 83
+    },
+    {
+      "anio": 1994,
+      "porcentaje": 84
+    },
+    {
+      "anio": 1995,
+      "porcentaje": 84
+    },
+    {
+      "anio": 1996,
+      "porcentaje": 90
+    },
+    {
+      "anio": 1997,
+      "porcentaje": 92
+    },
+    {
+      "anio": 1998,
+      "porcentaje": 96
+    },
+    {
+      "anio": 1999,
+      "porcentaje": 90
+    },
+    {
+      "anio": 2000,
+      "porcentaje": 97
+    },
+    {
+      "anio": 2001,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2002,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2003,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2004,
+      "porcentaje": 97
+    },
+    {
+      "anio": 2005,
+      "porcentaje": 99
+    },
+    {
+      "anio": 2006,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2007,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2008,
+      "porcentaje": 96
+    },
+    {
+      "anio": 2009,
+      "porcentaje": 96
+    },
+    {
+      "anio": 2010,
+      "porcentaje": 97
+    },
+    {
+      "anio": 2011,
+      "porcentaje": 97
+    },
+    {
+      "anio": 2012,
+      "porcentaje": 98
+    },
+    {
+      "anio": 2013,
+      "porcentaje": 92
+    },
+    {
+      "anio": 2014,
+      "porcentaje": 90
+    },
+    {
+      "anio": 2015,
+      "porcentaje": 93
+    },
+    {
+      "anio": 2016,
+      "porcentaje": 95
+    },
+    {
+      "anio": 2017,
+      "porcentaje": 98
+    },
+    {
+      "anio": 2018,
+      "porcentaje": 98
+    },
+    {
+      "anio": 2019,
+      "porcentaje": 97
+    },
+    {
+      "anio": 2020,
+      "porcentaje": 80
+    },
+    {
+      "anio": 2021,
+      "porcentaje": 92
+    },
+    {
+      "anio": 2022,
+      "porcentaje": 87
+    },
+    {
+      "anio": 2023,
+      "porcentaje": 88
+    },
+    {
+      "anio": 2024,
+      "porcentaje": 93
+    }
+  ]
+}
