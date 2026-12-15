@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TurnoFácil{% endblock %}</title>
+
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body data-api-key="{{ config['API_KEY'] }}">
+
+    <header class="topbar">
+
+        <div class="container topbar-center">
+
+            <h1 class="program-title">TurnoFácil</h1>
+
+            <nav id="nav-actions" class="nav-actions">
+                {% block nav %}{% endblock %}
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container main-content">
+
+        <div id="alert-box" class="alert hidden" role="alert"></div>
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"
+            defer></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

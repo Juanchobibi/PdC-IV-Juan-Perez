@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Reportería | TurnoFácil{% endblock %}
+
+{% block nav %}
+    <a href="/dashboard" class="btn btn-outline">
+        Volver al panel
+    </a>
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <h1>Reportería de turnos</h1>
+        <p class="muted">
+            Consulta el historial y las estadísticas de las reservaciones.
+        </p>
+    </div>
+</section>
+
+<section class="card table-card">
+    <h2>Historial de turnos</h2>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Notas</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportes-tbody">
+                <tr>
+                    <td colspan="7" class="text-center muted">
+                        Cargando historial...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

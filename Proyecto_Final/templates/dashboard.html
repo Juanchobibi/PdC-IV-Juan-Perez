@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}TURNOFACIL - Panel de Turnos{% endblock %}
+
+{% block nav %}
+    <span id="user-badge" class="user-badge"></span>
+    <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Cerrar sesion</button>
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <h1>Gestion y Reservacion de Turnos</h1>
+        <p class="muted">Consultas y actualizaciones asincronas protegidas con API Key y JWT.</p>
+    </div>
+    <button type="button" id="refresh-turnos-btn" class="btn btn-outline">Actualizar lista</button>
+</section>
+
+<section class="dashboard-grid">
+    <article class="card">
+        <h2>Reservar nuevo turno</h2>
+        <form id="turno-form" class="form-stack">
+            <div class="form-group">
+                <label for="turno-servicio">Servicio</label>
+                <select id="turno-servicio" name="servicio_id" required>
+                    <option value="">Cargando servicios...</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="turno-fecha">Fecha</label>
+                    <input type="date" id="turno-fecha" name="fecha_turno" required>
+                </div>
+                <div class="form-group">
+                    <label for="turno-hora">Hora</label>
+                    <input type="time" id="turno-hora" name="hora_turno" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="turno-notas">Notas (opcional)</label>
+                <input type="text" id="turno-notas" name="notas" maxlength="255" placeholder="Motivo o referencia">
+            </div>
+            <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+        </form>
+    </article>
+
+    <article id="admin-service-panel" class="card hidden">
+        <h2>Nuevo servicio (Administrador)</h2>
+        <p class="muted">Agrega servicios disponibles para reservacion.</p>
+        <form id="servicio-form" class="form-stack">
+            <div class="form-group">
+                <label for="servicio-nombre">Nombre del servicio</label>
+                <input type="text" id="servicio-nombre" name="nombre" required placeholder="Ej. Consulta Especializada">
+            </div>
+            <div class="form-group">
+                <label for="servicio-duracion">Duracion (minutos)</label>
+                <input type="number" id="servicio-duracion" name="duracion_min" min="5" max="480" value="30" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Agregar servicio</button>
+        </form>
+    </article>
+</section>
+
+<section class="card table-card">
+
+    <div class="table-header">
+
+        <h2>Turnos registrados</h2>
+
+        <a href="/reportes"
+           id="reportes-btn"
+           class="btn btn-secondary btn-reportes hidden">
+            Reportería
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Notas</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="turnos-tbody">
+                <tr>
+                    <td colspan="8" class="text-center muted">
+                        Cargando turnos...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+{% endblock %}

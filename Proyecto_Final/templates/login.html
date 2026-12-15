@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso | TurnoFácil{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-intro">
+        <p class="eyebrow">Sistema de gestión de turnos</p>
+        <h2>Acceso a la plataforma</h2>
+        <p class="intro-text">
+            Inicia sesión o crea una cuenta para gestionar tus reservaciones
+            de manera organizada y rápida.
+        </p>
+    </div>
+
+    <div class="auth-grid">
+
+        <!-- INICIAR SESIÓN -->
+        <article class="card auth-card">
+            <h3>Iniciar sesión</h3>
+            <p class="muted">
+                Ingresa con tu correo y contraseña para acceder al sistema.
+            </p>
+
+            <form id="login-form" class="form-stack">
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">
+                    Entrar al sistema
+                </button>
+            </form>
+        </article>
+
+        <!-- CREAR CUENTA -->
+        <article class="card auth-card">
+            <h3>Crear cuenta</h3>
+            <p class="muted">
+                Registra un nuevo usuario para utilizar la plataforma.
+            </p>
+
+            <form id="register-form" class="form-stack">
+                <div class="form-group">
+                    <label for="reg-nombre">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="reg-nombre"
+                        name="nombre"
+                        placeholder="Juan Pérez"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="reg-email"
+                        name="email"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Contraseña (mínimo 6 caracteres)</label>
+                    <input
+                        type="password"
+                        id="reg-password"
+                        name="password"
+                        placeholder="Tu contraseña"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-rol">Rol inicial</label>
+                    <select id="reg-rol" name="rol">
+                        <option value="cliente">Cliente</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-secondary full-width">
+                    Registrarse
+                </button>
+            </form>
+        </article>
+    </div>
+
+    <!-- Logo inferior izquierdo -->
+    <div class="uip-corner-brand">
+        <img
+            src="{{ url_for('static', filename='images/logo-uip.webp') }}"
+            alt="Universidad Interamericana de Panamá"
+            class="uip-logo"
+        >
+    </div>
+
+</section>
+
+{% endblock %}
